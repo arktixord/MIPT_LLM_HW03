@@ -1,0 +1,58 @@
+{
+  "name": "final",
+  "model_id": "Qwen/Qwen3.5-0.8B",
+  "train_examples": 6250,
+  "train_real_examples": 5000,
+  "synthetic_no_tool_examples": 1250,
+  "no_tool_frac": 0.2,
+  "rank": 16,
+  "alpha": 32,
+  "dropout": 0.05,
+  "target_modules_name": "all",
+  "target_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "in_proj_qkv",
+    "in_proj_z",
+    "out_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "use_dora": false,
+  "quant": "none",
+  "epochs": 1.0,
+  "max_steps": -1,
+  "train_steps": 391,
+  "batch_size": 4,
+  "grad_accum": 4,
+  "learning_rate": 0.0002,
+  "warmup_steps": 12,
+  "max_length": 1536,
+  "train_sampling_strategy": "group_by_length",
+  "activation_checkpointing": true,
+  "fp16_amp": false,
+  "trainable_params": 10223616,
+  "total_params": 762616640,
+  "train_minutes": 39.5861,
+  "peak_memory_gb": 13.7965,
+  "adapter_dir": "outputs/final_adapter",
+  "world": "cuda",
+  "dev_eval_examples": 300,
+  "dev_accuracy": 0.81,
+  "dev_name_accuracy": 0.95,
+  "dev_valid_share": 0.99,
+  "dev_by_group": {
+    "с инструментом": {
+      "accuracy": 0.779167,
+      "n": 240
+    },
+    "без инструмента": {
+      "accuracy": 0.933333,
+      "n": 60
+    }
+  },
+  "eval_max_new_tokens": 512
+}

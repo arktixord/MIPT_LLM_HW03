@@ -1,0 +1,27 @@
+[warmup] loading model and compiling fla-core on GPU 0...
+[start] baseline_zero_dev on GPU 0
+[start] baseline_3shot_dev on GPU 1
+[done]  baseline_zero_dev on GPU 0 in 169.3s
+[start] baseline_test on GPU 0
+[done]  baseline_3shot_dev on GPU 1 in 234.2s
+[done]  baseline_test on GPU 0 in 213.7s
+[run]   score_baseline_zero
+[run]   score_baseline_3shot
+[start] train_final on GPU 0
+[start] train_lora_r8_attention on GPU 1
+[done]  train_lora_r8_attention on GPU 1 in 362.2s
+[start] train_lora_r8_all on GPU 1
+[done]  train_lora_r8_all on GPU 1 in 408.1s
+[start] train_lora_r16_all on GPU 1
+[done]  train_lora_r16_all on GPU 1 in 381.8s
+[start] train_qlora_r16_all on GPU 1
+[done]  train_qlora_r16_all on GPU 1 in 458.2s
+[start] train_lora_r16_all_epochs2 on GPU 1
+[done]  train_lora_r16_all_epochs2 on GPU 1 in 586.8s
+[done]  train_final on GPU 0 in 2572.2s
+[start] final_test on GPU 0
+[done]  final_test on GPU 0 in 296.4s
+[run]   build_experiments
+[run]   analyze_errors
+[run]   collect_results
+HW3 pipeline finished.

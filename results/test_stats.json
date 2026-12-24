@@ -1,0 +1,22 @@
+{
+  "test_answers_base": {
+    "file": "test_answers_base.jsonl",
+    "rows": 500,
+    "ref_ids": 500,
+    "missing_ids": 0,
+    "extra_ids": 0,
+    "duplicate_ids": 0,
+    "parse_share": 0.956,
+    "empty_calls": 168
+  },
+  "test_answers": {
+    "file": "test_answers.jsonl",
+    "rows": 500,
+    "ref_ids": 500,
+    "missing_ids": 0,
+    "extra_ids": 0,
+    "duplicate_ids": 0,
+    "parse_share": 0.996,
+    "empty_calls": 98
+  }
+}

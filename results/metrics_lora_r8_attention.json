@@ -1,0 +1,55 @@
+{
+  "name": "lora_r8_attention",
+  "model_id": "Qwen/Qwen3.5-0.8B",
+  "train_examples": 500,
+  "train_real_examples": 400,
+  "synthetic_no_tool_examples": 100,
+  "no_tool_frac": 0.2,
+  "rank": 8,
+  "alpha": 16,
+  "dropout": 0.05,
+  "target_modules_name": "attention",
+  "target_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "in_proj_qkv",
+    "in_proj_z",
+    "out_proj"
+  ],
+  "use_dora": false,
+  "quant": "none",
+  "epochs": 1.0,
+  "max_steps": -1,
+  "train_steps": 32,
+  "batch_size": 4,
+  "grad_accum": 4,
+  "learning_rate": 0.0002,
+  "warmup_steps": 1,
+  "max_length": 1536,
+  "train_sampling_strategy": "group_by_length",
+  "activation_checkpointing": true,
+  "fp16_amp": false,
+  "trainable_params": 2457600,
+  "total_params": 754850624,
+  "train_minutes": 2.9518,
+  "peak_memory_gb": 11.6634,
+  "adapter_dir": "outputs/adapters/lora_r8_attention",
+  "world": "cuda",
+  "dev_eval_examples": 300,
+  "dev_accuracy": 0.7,
+  "dev_name_accuracy": 0.893333,
+  "dev_valid_share": 0.976667,
+  "dev_by_group": {
+    "с инструментом": {
+      "accuracy": 0.691667,
+      "n": 240
+    },
+    "без инструмента": {
+      "accuracy": 0.733333,
+      "n": 60
+    }
+  },
+  "eval_max_new_tokens": 512
+}

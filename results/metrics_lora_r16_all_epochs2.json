@@ -1,0 +1,58 @@
+{
+  "name": "lora_r16_all_epochs2",
+  "model_id": "Qwen/Qwen3.5-0.8B",
+  "train_examples": 500,
+  "train_real_examples": 400,
+  "synthetic_no_tool_examples": 100,
+  "no_tool_frac": 0.2,
+  "rank": 16,
+  "alpha": 32,
+  "dropout": 0.05,
+  "target_modules_name": "all",
+  "target_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "in_proj_qkv",
+    "in_proj_z",
+    "out_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "use_dora": false,
+  "quant": "none",
+  "epochs": 2.0,
+  "max_steps": -1,
+  "train_steps": 64,
+  "batch_size": 4,
+  "grad_accum": 4,
+  "learning_rate": 0.0002,
+  "warmup_steps": 2,
+  "max_length": 1536,
+  "train_sampling_strategy": "group_by_length",
+  "activation_checkpointing": true,
+  "fp16_amp": false,
+  "trainable_params": 10223616,
+  "total_params": 762616640,
+  "train_minutes": 6.6451,
+  "peak_memory_gb": 11.7778,
+  "adapter_dir": "outputs/adapters/lora_r16_all_epochs2",
+  "world": "cuda",
+  "dev_eval_examples": 300,
+  "dev_accuracy": 0.76,
+  "dev_name_accuracy": 0.946667,
+  "dev_valid_share": 0.993333,
+  "dev_by_group": {
+    "с инструментом": {
+      "accuracy": 0.716667,
+      "n": 240
+    },
+    "без инструмента": {
+      "accuracy": 0.933333,
+      "n": 60
+    }
+  },
+  "eval_max_new_tokens": 512
+}

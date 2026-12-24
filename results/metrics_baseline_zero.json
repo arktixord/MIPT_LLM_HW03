@@ -1,0 +1,19 @@
+{
+  "n": 300,
+  "accuracy": 0.51,
+  "name_accuracy": 0.703333,
+  "valid_share": 0.96,
+  "missing": 0,
+  "duplicates": 0,
+  "extra_ids": 0,
+  "by_group": {
+    "с инструментом": {
+      "accuracy": 0.420833,
+      "n": 240
+    },
+    "без инструмента": {
+      "accuracy": 0.866667,
+      "n": 60
+    }
+  }
+}

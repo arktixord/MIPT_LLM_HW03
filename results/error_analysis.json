@@ -1,0 +1,300 @@
+{
+  "total_errors": 57,
+  "reason_counts": {
+    "неверные аргументы": 42,
+    "вызов там, где инструмента нет": 4,
+    "не та функция или не то число вызовов": 7,
+    "calls не разбирается": 3,
+    "нет вызова": 1
+  },
+  "selected": [
+    {
+      "id": "d_0001",
+      "reason": "неверные аргументы",
+      "query": "What is the price of the tokens at addresses '0x55d398326f99059fF775485246999027B3197955' and '0x23581767a106ae21c07d5f206c8ffae99f34cb16' on the PancakeSwap exchange?",
+      "tools": [
+        {
+          "name": "aroon",
+          "description": "Fetches the Aroon Indicator (AROON) for a given financial instrument symbol. The Aroon Indicator is used to identify trends, the beginning of a new trend, and its strength in price movements.",
+          "parameters": {
+            "symbol": {
+              "description": "The financial instrument symbol, which can be any equity, index, ETF, forex, or cryptocurrency (e.g., 'AAPL', 'EUR/USD', 'ETH/BTC').",
+              "type": "str",
+              "default": "AAPL"
+            },
+            "interval": {
+              "description": "The time interval between data points in the time series. Supported values include '1min', '5min', '15min', '30min', '45min', '1h', '2h', '4h', '1day', '1week', '1month'.",
+              "type": "str",
+              "default": "1min"
+            },
+            "format": {
+              "description": "The format of the returned data. Can be 'json' or 'csv'. Defaults to 'json'.",
+              "type": "str, optional",
+              "default": "json"
+            },
+            "time_period": {
+              "description": "The look-back period for the Aroon calculation. Defaults to 14.",
+              "type": "int, optional",
+              "default": 14
+            },
+            "outputsize": {
+              "description": "The number of data points to return. Defaults to 30.",
+              "type": "int, optional",
+              "default": 30
+            }
+          }
+        },
+        {
+          "name": "get_token_price",
+          "description": "Retrieves the price of a specified token using the PancakeSwap API.",
+          "parameters": {
+            "token": {
+              "description": "The contract address of the token. Defaults to the address of the BUSD token.",
+              "type": "str",
+              "default": "0xe9e7cea3dedca5984780bafc599bd69add087d56"
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "name": "get_token_price",
+          "arguments": {}
+        },
+        {
+          "name": "get_token_price",
+          "arguments": {}
+        }
+      ],
+      "got": [
+        {
+          "name": "get_token_price",
+          "arguments": {
+            "token": "0x55d398326f99059fF775485246999027B3197955"
+          }
+        },
+        {
+          "name": "get_token_price",
+          "arguments": {
+            "token": "0x23581767a106ae21c07d5f206c8ffae99f34cb16"
+          }
+        }
+      ],
+      "raw": "[{\"name\":\"get_token_price\",\"arguments\":{\"token\":\"0x55d398326f99059fF775485246999027B3197955\"}},{\"name\":\"get_token_price\",\"arguments\":{\"token\":\"0x23581767a106ae21c07d5f206c8ffae99f34cb16\"}}]"
+    },
+    {
+      "id": "d_0010",
+      "reason": "вызов там, где инструмента нет",
+      "query": "Retrieve information about the book with ID '100' from Project Gutenberg API.",
+      "tools": [
+        {
+          "name": "getorderbyid",
+          "description": "Fetches data from the API using a specified ID.",
+          "parameters": {
+            "getid": {
+              "description": "The ID to use for fetching data from the API.",
+              "type": "str",
+              "default": ""
+            }
+          }
+        }
+      ],
+      "expected": [],
+      "got": [
+        {
+          "name": "getorderbyid",
+          "arguments": {
+            "getid": "100"
+          }
+        }
+      ],
+      "raw": "[{\"name\":\"getorderbyid\",\"arguments\":{\"getid\":\"100\"}}]"
+    },
+    {
+      "id": "d_0084",
+      "reason": "не та функция или не то число вызовов",
+      "query": "Search for business articles from the last 14 days related to 'cryptocurrency' and also find news about 'renewable energy'.",
+      "tools": [
+        {
+          "name": "search",
+          "description": "Searches across the entire news index from the last 14 days using the BizToc API.",
+          "parameters": {
+            "q": {
+              "description": "The search query string. All provided terms are considered required by the API.",
+              "type": "str",
+              "default": "apple"
+            }
+          }
+        },
+        {
+          "name": "search_news",
+          "description": "Search for news articles using a specified keyword and language.",
+          "parameters": {
+            "keyword": {
+              "description": "The keyword to search for in news articles.",
+              "type": "str",
+              "default": "Joe Biden"
+            },
+            "language": {
+              "description": "The language of the news articles. Supported languages include:",
+              "type": "str",
+              "default": ""
+            }
+          }
+        },
+        {
+          "name": "movies_get_upcoming",
+          "description": "Fetches a list of upcoming movies based on the specified parameters.",
+          "parameters": {
+            "limit": {
+              "description": "The number of items to return, with a maximum of 100. Defaults to 100.",
+              "type": "int, optional",
+              "default": "100"
+            },
+            "countryid": {
+              "description": "The country identifier to filter the upcoming movies list. Defaults to 'usa'. Example values include 'afg', 'alb', 'dza', etc.",
+              "type": "str, optional",
+              "default": "usa"
+            }
+          }
+        },
+        {
+          "name": "movies_get_opening",
+          "description": "Fetches the list of opening movies for a given country using the Flixster API.",
+          "parameters": {
+            "countryid": {
+              "description": "The country code for which to fetch opening movies. Defaults to 'usa'. Examples include 'afg', 'alb', 'dza', etc.",
+              "type": "str, optional",
+              "default": "usa"
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "name": "search",
+          "arguments": {
+            "q": "cryptocurrency"
+          }
+        },
+        {
+          "name": "search",
+          "arguments": {
+            "q": "renewable energy"
+          }
+        }
+      ],
+      "got": [
+        {
+          "name": "search",
+          "arguments": {
+            "q": "cryptocurrency"
+          }
+        },
+        {
+          "name": "search_news",
+          "arguments": {
+            "keyword": "renewable energy"
+          }
+        }
+      ],
+      "raw": "[{\"name\":\"search\",\"arguments\":{\"q\":\"cryptocurrency\"}},{\"name\":\"search_news\",\"arguments\":{\"keyword\":\"renewable energy\"}}]"
+    },
+    {
+      "id": "d_0127",
+      "reason": "calls не разбирается",
+      "query": "Can you flatten a list with complex nesting, such as [1, [2, [3, [4, 5]]], 6]?",
+      "tools": [
+        {
+          "name": "flatten_list",
+          "description": "Flattens a nested list into a single-level list.",
+          "parameters": {
+            "nested_list": {
+              "description": "The nested list to be flattened.",
+              "type": "List"
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "name": "flatten_list",
+          "arguments": {
+            "nested_list": [
+              1,
+              [
+                2,
+                [
+                  3,
+                  [
+                    4,
+                    5
+                  ]
+                ]
+              ],
+              6
+            ]
+          }
+        }
+      ],
+      "got": null,
+      "raw": "[{\"name\":\"flatten_list\",\"arguments\":{\"nested_list\":[1,[2,[3,[4,5]]],6] ]}}"
+    },
+    {
+      "id": "d_0207",
+      "reason": "нет вызова",
+      "query": "I'm in Milan and I want to know what films are showing at the Piccolo Teatro. Can you help me find out?",
+      "tools": [
+        {
+          "name": "live_events",
+          "description": "Retrieves a list of ongoing live events from the specified endpoint, optionally filtered by city, genre, and location.",
+          "parameters": {
+            "city": {
+              "description": "The city to filter the events by. Defaults to 'Firenze'.",
+              "type": "str",
+              "default": "Firenze"
+            },
+            "genre": {
+              "description": "The genre to filter the events by. Defaults to 'festival'.",
+              "type": "str",
+              "default": "festival"
+            },
+            "location": {
+              "description": "The location to filter the events by. Defaults to 'PIAZZA SANTA MARIA NOVELLA'.",
+              "type": "str",
+              "default": "PIAZZA SANTA MARIA NOVELLA"
+            }
+          }
+        },
+        {
+          "name": "get_calendar_components",
+          "description": "Fetches the calendar components to build the Hebrew month calendar for a given month and year.",
+          "parameters": {
+            "month": {
+              "description": "The Hebrew month number.",
+              "type": "int",
+              "default": "7"
+            },
+            "year": {
+              "description": "The year for the Hebrew calendar.",
+              "type": "int",
+              "default": "2021"
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "name": "live_events",
+          "arguments": {
+            "city": "Milan",
+            "genre": "film",
+            "location": "Piccolo Teatro"
+          }
+        }
+      ],
+      "got": [],
+      "raw": "[]"
+    }
+  ]
+}

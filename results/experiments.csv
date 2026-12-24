@@ -1,0 +1,6 @@
+name,trainable_params,train_minutes,peak_memory_gb,dev_accuracy
+lora_r8_attention,2457600,2.95,11.66,0.7
+lora_r8_all,5111808,3.46,11.68,0.74
+lora_r16_all,10223616,3.38,11.74,0.7467
+qlora_r16_all,10223616,3.9,11.67,0.7367
+lora_r16_all_epochs2,10223616,6.65,11.78,0.76
